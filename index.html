@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Parcel Pathabo — On-Demand Courier Service | Khilkhet, Dhaka</title>
+  <meta name="description" content="Parcel Pathabo — fast, reliable on-demand courier service across Dhaka. Book pickups, track parcels, and get real-time support." />
+
+  <!-- Fonts + Tailwind -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#0B0B0C',
+            coal: '#0e0f11',
+            onyx: '#121317',
+            ember: '#FF6A00',
+            emberLight: '#FFA45C',
+            emberSoft: '#FFB67C',
+            smoke: '#9CA3AF',
+            line: 'rgba(255,140,64,.25)',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Nunito', 'Inter', 'system-ui', 'sans-serif']
+          },
+          boxShadow: {
+            neon: '0 0 0 1px rgba(255,106,0,.35), 0 10px 40px rgba(255,106,0,.25)',
+            glow: '0 20px 60px rgba(255,106,0,.20)',
+            soft: '0 10px 30px rgba(0,0,0,.35)',
+          },
+          backgroundImage: {
+            grid: 'linear-gradient(to right, rgba(255,106,0,.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,106,0,.08) 1px, transparent 1px)',
+            stripes: 'repeating-linear-gradient(90deg, rgba(255,106,0,.08) 0 2px, transparent 2px 8px)',
+            burst: 'radial-gradient(60% 50% at 20% 10%, rgba(255,106,0,.25), transparent 60%), radial-gradient(50% 40% at 80% 0%, rgba(255,170,64,.2), transparent 60%), radial-gradient(40% 60% at 50% 90%, rgba(255,106,0,.12), transparent 60%)',
+          },
+          keyframes: {
+            floatY: { '0%': {transform:'translateY(0)'}, '100%': {transform:'translateY(-10px)'} },
+            floatX: { '0%': {transform:'translateX(0)'}, '100%': {transform:'translateX(10px)'} },
+            pulseRing: {
+              '0%': { boxShadow:'0 0 0 0 rgba(255,106,0,.55)' },
+              '70%': { boxShadow:'0 0 0 20px rgba(255,106,0,0)' },
+              '100%': { boxShadow:'0 0 0 0 rgba(255,106,0,0)' },
+            },
+            shimmer: {
+              '0%': { backgroundPosition: '-200% 0' },
+              '100%': { backgroundPosition: '200% 0' }
+            },
+            dash: {
+              '0%': { strokeDashoffset: 120 },
+              '100%': { strokeDashoffset: 0 }
+            },
+            gridshift: {
+              '0%': { backgroundPosition: '0 0, 0 0' },
+              '100%': { backgroundPosition: '60px 60px, -60px -60px' }
+            },
+            trail: {
+              '0%': { transform:'translateX(0)' , opacity:.9},
+              '100%': { transform:'translateX(-100%)', opacity:0 }
+            }
+          },
+          animation: {
+            floatY: 'floatY 6s ease-in-out infinite alternate',
+            floatX: 'floatX 10s ease-in-out infinite alternate',
+            pulseRing: 'pulseRing 2.6s ease-out infinite',
+            shimmer: 'shimmer 1.8s linear infinite',
+            dash: 'dash 2s ease-in-out forwards',
+            gridshift: 'gridshift 18s linear infinite',
+            trail: 'trail 1.6s ease-out infinite',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root{
+      --ink:#0B0B0C; --coal:#0e0f11; --onyx:#121317;
+      --ember:#FF6A00; --emberLight:#FFA45C; --emberSoft:#FFB67C;
+      --line:rgba(255,140,64,.25);
+    }
+    html{scroll-behavior:smooth}
+    body{background:#0b0b0c}
+    .hero-gradient{
+      background:
+        radial-gradient(60% 60% at 20% 0%, rgba(255,106,0,.22), transparent 62%),
+        radial-gradient(40% 60% at 90% 10%, rgba(255,170,64,.18), transparent 60%),
+        radial-gradient(50% 50% at 50% 50%, rgba(255,106,0,.08), transparent 80%);
+    }
+    /* Scroll reveal util */
+    .sr{opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease}
+    .sr.in{opacity:1; transform:none}
+    .sr.stagger>*{opacity:0; transform:translateY(14px); transition:all .7s ease}
+    .sr.stagger.in>*{opacity:1; transform:none}
+    .sr.stagger.in>*:nth-child(1){transition-delay:.05s}
+    .sr.stagger.in>*:nth-child(2){transition-delay:.1s}
+    .sr.stagger.in>*:nth-child(3){transition-delay:.15s}
+    .sr.stagger.in>*:nth-child(4){transition-delay:.2s}
+    .sr.stagger.in>*:nth-child(5){transition-delay:.25s}
+    .sr.stagger.in>*:nth-child(6){transition-delay:.3s}
+    /* Buttons shimmer stripe */
+    .btn-shimmer{
+      position:relative; overflow:hidden;
+      background-image:linear-gradient(90deg, rgba(255,255,255,.0), rgba(255,255,255,.2), rgba(255,255,255,0));
+      background-size:200% 100%;
+    }
+    .btn-shimmer:hover{animation: shimmer 1.2s linear}
+    /* Divider */
+    .divider{height:1px; background-image:linear-gradient(90deg, transparent, var(--line), transparent)}
+    /* Card border neon on hover */
+    .card{transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease}
+    .card:hover{transform:translateY(-4px); box-shadow:0 12px 48px rgba(255,106,0,.18); border-color:rgba(255,106,0,.45)}
+    /* Form field styles */
+    .field{background:rgba(255,255,255,.03); border:1px solid rgba(255,140,64,.22)}
+    .field:focus{outline:none; border-color:#FF6A00; box-shadow:0 0 0 3px rgba(255,106,0,.15)}
+    /* Sticky nav background + shadow */
+    .nav-veil{backdrop-filter: blur(10px); background:rgba(10,10,12,.6); border-bottom:1px solid var(--line)}
+    .nav-veil.nav-scrolled{box-shadow:0 10px 35px rgba(0,0,0,.45)}
+    /* Progress Bar */
+    #scrollbar{position:fixed; top:0; left:0; height:3px; width:0; z-index:80;
+      background:linear-gradient(90deg, #FF6A00, #FFA45C)}
+    /* Particle canvas */
+    #wire{position:absolute; inset:0; pointer-events:none; opacity:.35}
+    /* Track stripes anim behind badge */
+    .stripes:before{
+      content:""; position:absolute; inset:-20% -100% -20% -100%;
+      background:repeating-linear-gradient(90deg, rgba(255,106,0,.08) 0 2px, transparent 2px 10px);
+      animation: floatX 12s ease-in-out infinite alternate;
+    }
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce){
+      .animate-floatY,.animate-floatX,.animate-gridshift,.btn-shimmer{animation:none!important}
+      .sr,.sr.stagger>*{transition:none!important}
+    }
+  </style>
+</head>
+<body class="font-sans text-white bg-onyx selection:bg-ember/40 selection:text-white">
+
+  <!-- Progress bar -->
+  <div id="scrollbar"></div>
+
+  <!-- ====== NAV ====== -->
+  <header id="nav" class="sticky top-0 z-50 nav-veil">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#home" class="flex items-center gap-3">
+        <!-- Your LOGO -->
+        <img src="companylogo.jpg" alt="Parcel Pathabo Logo" class="h-10 w-10 rounded-md object-cover ring-1 ring-ember/40 shadow-neon" />
+        <div class="leading-tight">
+          <div class="font-display font-extrabold tracking-wide text-lg">Parcel <span class="text-ember">Pathabo</span></div>
+          <div class="text-[11px] uppercase tracking-widest text-emberLight/80">On-Demand Courier</div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm">
+        <a href="#home" class="hover:text-emberLight transition">Home</a>
+        <a href="#services" class="hover:text-emberLight transition">Services</a>
+        <a href="#how" class="hover:text-emberLight transition">How it Works</a>
+        <a href="#pricing" class="hover:text-emberLight transition">Pricing</a>
+        <a href="#book" class="hover:text-emberLight transition">Book</a>
+        <a href="#contact" class="hover:text-emberLight transition">Contact</a>
+        <a href="#book" class="ml-2 rounded-full border border-ember/60 px-4 py-2 text-xs tracking-wide uppercase btn-shimmer">Book Pickup</a>
+      </nav>
+
+      <button id="menuBtn" class="md:hidden rounded-lg border border-ember/40 px-3 py-2">Menu</button>
+    </div>
+
+    <!-- Mobile -->
+    <div id="mobileNav" class="hidden md:hidden border-t border-ember/30 bg-coal/90 backdrop-blur">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 grid gap-2">
+        <a href="#home" class="py-2">Home</a>
+        <a href="#services" class="py-2">Services</a>
+        <a href="#how" class="py-2">How it Works</a>
+        <a href="#pricing" class="py-2">Pricing</a>
+        <a href="#book" class="py-2">Book</a>
+        <a href="#contact" class="py-2">Contact</a>
+        <a href="#book" class="mt-1 rounded-lg bg-ember text-ink px-4 py-3 text-center font-semibold">Book Pickup</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ====== HERO ====== -->
+  <section id="home" class="relative overflow-hidden hero-gradient">
+    <!-- Parallax glows -->
+    <div class="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-ember/25 blur-3xl animate-floatY"></div>
+    <div class="absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-emberLight/20 blur-3xl animate-floatX"></div>
+    <!-- Particle wire -->
+    <canvas id="wire"></canvas>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 md:pt-24 pb-16">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div class="sr">
+          <p class="text-emberLight/90 text-xs uppercase tracking-[0.35em]">Khilkhet • Dhaka</p>
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl leading-[1.1] mt-3">
+            On-Demand Courier.<br>
+            <span class="text-ember">Fast • Secure • Reliable</span>
+          </h1>
+          <p class="mt-4 text-white/80 max-w-xl">
+            We pick up, we deliver—so you don’t have to. From documents to delicate parcels, enjoy real-time tracking, live support, and competitive pricing across Dhaka.
+          </p>
+          <div class="mt-7 flex flex-wrap gap-3">
+            <a href="#book" class="rounded-full bg-ember text-ink px-6 py-3 font-semibold shadow-neon btn-shimmer">Book a Pickup</a>
+            <a href="#pricing" class="rounded-full border border-ember/60 px-6 py-3">View Pricing</a>
+            <a href="#contact" class="rounded-full border border-ember/40 px-6 py-3">Talk to Us</a>
+          </div>
+
+          <!-- quick stats -->
+          <div class="mt-10 grid grid-cols-3 gap-4 sr stagger">
+            <div class="rounded-xl border border-ember/30 p-4 text-center card">
+              <div class="text-2xl font-extrabold text-ember">20k+</div>
+              <div class="text-xs text-white/70">Parcels Delivered</div>
+            </div>
+            <div class="rounded-xl border border-ember/30 p-4 text-center card">
+              <div class="text-2xl font-extrabold text-ember">4.9</div>
+              <div class="text-xs text-white/70">Avg Rating</div>
+            </div>
+            <div class="rounded-xl border border-ember/30 p-4 text-center card">
+              <div class="text-2xl font-extrabold text-ember">200+</div>
+              <div class="text-xs text-white/70">Daily Pickups</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sr">
+          <div class="relative rounded-3xl border border-ember/30 overflow-hidden shadow-soft">
+            <!-- hero image -->
+            <img class="w-full h-full object-cover aspect-[4/3]" src="parcel.jpg" alt="Courier on motorbike delivering parcel" />
+            <!-- animated route svg -->
+            <svg class="absolute inset-0 pointer-events-none" viewBox="0 0 800 600" fill="none">
+              <path d="M50 520 C 200 460, 250 380, 310 390 S 430 470, 520 420 670 290, 760 300" stroke="rgba(255,106,0,.5)" stroke-width="3" stroke-dasharray="8 8"/>
+              <circle cx="52" cy="520" r="5" fill="#FF6A00" class="animate-pulse"></circle>
+              <circle cx="758" cy="300" r="7" fill="#FFA45C" class="animate-pulse"></circle>
+              <path d="M50 520 C 200 460, 250 380, 310 390 S 430 470, 520 420 670 290, 760 300" stroke="#FFB67C" stroke-width="4" stroke-linecap="round" stroke-dasharray="120" style="animation: dash 3s ease-in-out infinite alternate"/>
+            </svg>
+            <!-- badge -->
+            <div class="absolute top-4 left-4 rounded-full bg-onyx/70 backdrop-blur border border-ember/40 px-4 py-2 text-sm shadow-neon stripes">
+              Live Tracking Enabled
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- marquee -->
+      <div class="mt-10 overflow-hidden border-y border-ember/20">
+        <div class="flex items-center gap-10 py-3 animate-trail whitespace-nowrap">
+          <span class="text-emberLight/90">Instant Pickup</span>·
+          <span class="text-emberLight/90">COD Support</span>·
+          <span class="text-emberLight/90">Real-time Tracking</span>·
+          <span class="text-emberLight/90">Same-Day Delivery</span>·
+          <span class="text-emberLight/90">Secure Packaging</span>·
+          <span class="text-emberLight/90">Enterprise Plans</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== SERVICES ====== -->
+  <section id="services" class="py-16 md:py-24 bg-[image:var(--bg-grid)] bg-grid animate-gridshift" style="--bg-grid:url('')">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <header class="sr text-center">
+        <h2 class="font-display text-3xl md:text-4xl">What We Deliver</h2>
+        <p class="text-white/70 mt-2">For individuals, e-commerce, and businesses—across Dhaka city limits.</p>
+      </header>
+
+      <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-6 sr stagger">
+        <article class="rounded-2xl border border-ember/30 p-6 card bg-coal/60 backdrop-blur">
+          <div class="text-ember text-2xl font-extrabold">Express</div>
+          <p class="text-sm text-white/70 mt-1">Same-day and next-day deliveries with time-window support.</p>
+        </article>
+        <article class="rounded-2xl border border-ember/30 p-6 card bg-coal/60 backdrop-blur">
+          <div class="text-ember text-2xl font-extrabold">E-commerce</div>
+          <p class="text-sm text-white/70 mt-1">Scheduled pickups, COD, returns, and branded notifications.</p>
+        </article>
+        <article class="rounded-2xl border border-ember/30 p-6 card bg-coal/60 backdrop-blur">
+          <div class="text-ember text-2xl font-extrabold">Documents</div>
+          <p class="text-sm text-white/70 mt-1">Sensitive papers, legal files, IDs—handled securely.</p>
+        </article>
+        <article class="rounded-2xl border border-ember/30 p-6 card bg-coal/60 backdrop-blur">
+          <div class="text-ember text-2xl font-extrabold">Bulk</div>
+          <p class="text-sm text-white/70 mt-1">Multi-stop routes for small businesses and marketplaces.</p>
+        </article>
+      </div>
+
+      <div class="mt-10 grid lg:grid-cols-3 gap-6 sr">
+        <div class="rounded-2xl border border-ember/30 p-6 bg-coal/60 backdrop-blur card">
+          <h3 class="font-semibold text-lg">Coverage</h3>
+          <p class="text-sm text-white/70 mt-2">Khilkhet, Banani, Gulshan, Bashundhara, Uttara, Rampura, Badda, Mohakhali, Tejgaon, Mirpur & more.</p>
+        </div>
+        <div class="rounded-2xl border border-ember/30 p-6 bg-coal/60 backdrop-blur card">
+          <h3 class="font-semibold text-lg">Support</h3>
+          <p class="text-sm text-white/70 mt-2">Live chat, WhatsApp, and call support from 9 AM–10 PM, 7 days a week.</p>
+        </div>
+        <div class="rounded-2xl border border-ember/30 p-6 bg-coal/60 backdrop-blur card">
+          <h3 class="font-semibold text-lg">Packaging</h3>
+          <p class="text-sm text-white/70 mt-2">Complimentary protective sleeves for documents; cushioning for fragile items on request.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== HOW IT WORKS ====== -->
+  <section id="how" class="py-16 md:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <header class="sr text-center">
+        <h2 class="font-display text-3xl md:text-4xl">How It Works</h2>
+        <p class="text-white/70 mt-2">Book in seconds. Track every step.</p>
+      </header>
+
+      <div class="mt-12 grid md:grid-cols-4 gap-6 sr stagger">
+        <div class="rounded-2xl border border-ember/30 p-6 bg-coal/60 backdrop-blur card">
+          <div class="text-ember font-extrabold text-2xl">1</div>
+          <h3 class="font-semibold mt-1">Create Order</h3>
+          <p class="text-sm text-white/70 mt-1">Enter pickup & drop, parcel type & weight.</p>
+        </div>
+        <div class="rounded-2xl border border-ember/30 p-6 bg-coal/60 backdrop-blur card">
+          <div class="text-ember font-extrabold text-2xl">2</div>
+          <h3 class="font-semibold mt-1">Assign Rider</h3>
+          <p class="text-sm text-white/70 mt-1">Nearest verified rider accepts the job.</p>
+        </div>
+        <div class="rounded-2xl border border-ember/30 p-6 bg-coal/60 backdrop-blur card">
+          <div class="text-ember font-extrabold text-2xl">3</div>
+          <h3 class="font-semibold mt-1">Live Tracking</h3>
+          <p class="text-sm text-white/70 mt-1">Track via SMS/WhatsApp link in real time.</p>
+        </div>
+        <div class="rounded-2xl border border-ember/30 p-6 bg-coal/60 backdrop-blur card">
+          <div class="text-ember font-extrabold text-2xl">4</div>
+          <h3 class="font-semibold mt-1">Delivered</h3>
+          <p class="text-sm text-white/70 mt-1">Photo proof & OTP-based confirmation.</p>
+        </div>
+      </div>
+
+      <div class="mt-10 grid lg:grid-cols-2 gap-8 items-center">
+        <div class="sr">
+          <div class="rounded-3xl overflow-hidden border border-ember/30 shadow-soft">
+            <img class="w-full h-full object-cover aspect-[4/3]" src="parcel1.jpg" alt="Rider with parcel" />
+          </div>
+        </div>
+        <div class="sr">
+          <ul class="space-y-4">
+            <li class="rounded-2xl border border-ember/30 p-5 bg-coal/60 backdrop-blur card">
+              <div class="font-semibold">COD & Digital Payments</div>
+              <p class="text-sm text-white/70">Collect on delivery or accept online payments—your choice.</p>
+            </li>
+            <li class="rounded-2xl border border-ember/30 p-5 bg-coal/60 backdrop-blur card">
+              <div class="font-semibold">Insured Parcels</div>
+              <p class="text-sm text-white/70">Optional coverage for high-value shipments.</p>
+            </li>
+            <li class="rounded-2xl border border-ember/30 p-5 bg-coal/60 backdrop-blur card">
+              <div class="font-semibold">Business Dashboard</div>
+              <p class="text-sm text-white/70">Bulk orders, labels, and analytics for frequent shippers.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== PRICING ====== -->
+  <section id="pricing" class="py-16 md:py-24 bg-coal/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <header class="sr text-center">
+        <h2 class="font-display text-3xl md:text-4xl">Simple, Transparent Pricing</h2>
+        <p class="text-white/70 mt-2">Rates within city limits. Custom quotes for bulk & out-of-zone.</p>
+      </header>
+
+      <div class="mt-10 grid md:grid-cols-3 gap-6 sr stagger">
+        <div class="rounded-2xl border border-ember/40 p-6 bg-onyx/70 backdrop-blur card">
+          <div class="text-ember text-sm uppercase tracking-wider">Documents</div>
+          <div class="mt-2 text-3xl font-extrabold">৳ 99</div>
+          <p class="text-sm text-white/70">Under 500g • Same-day</p>
+          <ul class="mt-4 space-y-2 text-sm text-white/80">
+            <li>Live tracking</li>
+            <li>OTP proof of delivery</li>
+            <li>Includes protective sleeve</li>
+          </ul>
+          <a href="#book" class="mt-5 inline-block rounded-lg border border-ember/60 px-4 py-2">Choose</a>
+        </div>
+        <div class="rounded-2xl border-2 border-ember p-6 bg-onyx/80 backdrop-blur card shadow-neon relative overflow-hidden">
+          <div class="absolute top-3 right-3 text-[11px] bg-ember text-ink px-2 py-1 rounded">Most Popular</div>
+          <div class="text-ember text-sm uppercase tracking-wider">Parcels</div>
+          <div class="mt-2 text-3xl font-extrabold">৳ 149</div>
+          <p class="text-sm text-white/70">Up to 2kg • Same-day</p>
+          <ul class="mt-4 space-y-2 text-sm text-white/80">
+            <li>Fragile handling available</li>
+            <li>Photo proof of delivery</li>
+            <li>COD support</li>
+          </ul>
+          <a href="#book" class="mt-5 inline-block rounded-lg bg-ember text-ink px-4 py-2 font-semibold btn-shimmer">Choose</a>
+        </div>
+        <div class="rounded-2xl border border-ember/40 p-6 bg-onyx/70 backdrop-blur card">
+          <div class="text-ember text-sm uppercase tracking-wider">Bulk Routes</div>
+          <div class="mt-2 text-3xl font-extrabold">৳ Custom</div>
+          <p class="text-sm text-white/70">5+ stops • Scheduled</p>
+          <ul class="mt-4 space-y-2 text-sm text-white/80">
+            <li>Dedicated rider</li>
+            <li>Priority support</li>
+            <li>Monthly billing</li>
+          </ul>
+          <a href="#contact" class="mt-5 inline-block rounded-lg border border-ember/60 px-4 py-2">Get Quote</a>
+        </div>
+      </div>
+
+      <div class="mt-8 text-center text-sm text-white/70">
+        * Fuel surcharge may apply during peak hours. Out-of-zone deliveries billed per km.
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== BOOK & TRACK ====== -->
+  <section id="book" class="py-16 md:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <header class="sr text-center">
+        <h2 class="font-display text-3xl md:text-4xl">Book a Pickup</h2>
+        <p class="text-white/70 mt-2">Fill the form—our rider will be on the way.</p>
+      </header>
+
+      <div class="mt-10 grid lg:grid-cols-3 gap-8">
+        <!-- form -->
+        <form class="lg:col-span-2 rounded-2xl border border-ember/30 p-6 bg-coal/60 backdrop-blur sr card">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <input class="field rounded-lg px-4 py-3" placeholder="Full Name *" required />
+            <input class="field rounded-lg px-4 py-3" placeholder="Phone *" required />
+            <input class="field rounded-lg px-4 py-3 sm:col-span-2" placeholder="Pickup Address *" required />
+            <input class="field rounded-lg px-4 py-3 sm:col-span-2" placeholder="Drop Address *" required />
+            <select class="field rounded-lg px-4 py-3">
+              <option>Parcel Type</option>
+              <option>Documents</option>
+              <option>Small Parcel (≤2kg)</option>
+              <option>Medium Parcel (≤5kg)</option>
+            </select>
+            <select class="field rounded-lg px-4 py-3">
+              <option>Payment</option>
+              <option>Prepaid</option>
+              <option>COD</option>
+            </select>
+            <textarea class="field rounded-lg px-4 py-3 sm:col-span-2" rows="4" placeholder="Notes (fragile, time window, etc.)"></textarea>
+          </div>
+          <div class="mt-5 flex flex-wrap gap-3">
+            <button type="submit" class="rounded-lg bg-ember text-ink px-6 py-3 font-semibold btn-shimmer">Confirm Booking</button>
+            <a href="tel:01628272882" class="rounded-lg border border-ember/60 px-6 py-3">Call Support</a>
+            <a href="mailto:Istiaqahammedshanto@gmail.com" class="rounded-lg border border-ember/60 px-6 py-3">Email Us</a>
+          </div>
+        </form>
+
+        <!-- track -->
+        <div class="rounded-2xl border border-ember/30 p-6 bg-coal/60 backdrop-blur sr card">
+          <h3 class="font-semibold text-lg">Track Your Parcel</h3>
+          <p class="text-sm text-white/70 mt-1">Enter your tracking ID to get live status.</p>
+          <div class="mt-3 flex gap-2">
+            <input class="field rounded-lg px-4 py-3 w-full" placeholder="Tracking ID" />
+            <button class="rounded-lg bg-ember text-ink px-4 py-3 font-semibold btn-shimmer">Track</button>
+          </div>
+
+          <div class="divider my-6"></div>
+
+          <h4 class="font-semibold">Why Parcel Pathabo?</h4>
+          <ul class="mt-3 space-y-3 text-sm text-white/80">
+            <li class="flex items-start gap-3"><span class="mt-1 h-2 w-2 rounded-full bg-ember"></span> Verified riders with KYC</li>
+            <li class="flex items-start gap-3"><span class="mt-1 h-2 w-2 rounded-full bg-ember"></span> Live map tracking link</li>
+            <li class="flex items-start gap-3"><span class="mt-1 h-2 w-2 rounded-full bg-ember"></span> OTP + photo proof of delivery</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== TESTIMONIALS ====== -->
+  <section id="testimonials" class="py-16 md:py-24 bg-coal/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <header class="sr text-center">
+        <h2 class="font-display text-3xl md:text-4xl">Loved by Individuals & Brands</h2>
+        <p class="text-white/70 mt-2">Here’s what our customers say.</p>
+      </header>
+
+      <div class="mt-10 grid md:grid-cols-3 gap-6 sr stagger">
+        <blockquote class="rounded-2xl border border-ember/30 p-6 bg-onyx/70 backdrop-blur card">
+          <p class="italic">“Booked in the morning, delivered by lunch. Tracking link was spot on.”</p>
+          <footer class="mt-3 text-sm text-white/60">— Ayaan, Gulshan</footer>
+        </blockquote>
+        <blockquote class="rounded-2xl border border-ember/30 p-6 bg-onyx/70 backdrop-blur card">
+          <p class="italic">“We ship 30+ orders every day. Smooth COD and helpful support.”</p>
+          <footer class="mt-3 text-sm text-white/60">— Hiba Store, Khilkhet</footer>
+        </blockquote>
+        <blockquote class="rounded-2xl border border-ember/30 p-6 bg-onyx/70 backdrop-blur card">
+          <p class="italic">“Handled fragile gifts perfectly—arrived without a scratch.”</p>
+          <footer class="mt-3 text-sm text-white/60">— Farhan, Banani</footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== FAQ ====== -->
+  <section id="faq" class="py-16 md:py-24">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <header class="sr text-center">
+        <h2 class="font-display text-3xl md:text-4xl">FAQs</h2>
+        <p class="text-white/70 mt-2">Answers to common questions.</p>
+      </header>
+
+      <div class="mt-8 space-y-4 sr">
+        <details class="rounded-xl border border-ember/30 p-4 bg-coal/60 backdrop-blur">
+          <summary class="cursor-pointer font-semibold">What are your service hours?</summary>
+          <p class="text-sm text-white/70 mt-2">Pickups 9 AM–10 PM daily. Urgent late-night slots available on request.</p>
+        </details>
+        <details class="rounded-xl border border-ember/30 p-4 bg-coal/60 backdrop-blur">
+          <summary class="cursor-pointer font-semibold">Do you provide intercity delivery?</summary>
+          <p class="text-sm text-white/70 mt-2">Currently Dhaka city. Intercity partners launching soon—contact us for pilot access.</p>
+        </details>
+        <details class="rounded-xl border border-ember/30 p-4 bg-coal/60 backdrop-blur">
+          <summary class="cursor-pointer font-semibold">What items are restricted?</summary>
+          <p class="text-sm text-white/70 mt-2">No cash above legal limits, perishable foods without cooling, hazardous materials, weapons, or illegal items.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== CONTACT ====== -->
+  <section id="contact" class="py-16 md:py-24 bg-coal/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <header class="sr text-center">
+        <h2 class="font-display text-3xl md:text-4xl">Get in Touch</h2>
+        <p class="text-white/70 mt-2">We’ll respond within 15 minutes during service hours.</p>
+      </header>
+
+      <div class="mt-10 grid lg:grid-cols-2 gap-8">
+        <div class="rounded-2xl border border-ember/30 p-6 bg-onyx/70 backdrop-blur sr card">
+          <h3 class="font-semibold">Contact & Social</h3>
+          <ul class="mt-3 space-y-2 text-white/85">
+            <li>📞 <a href="tel:01628272882" class="underline decoration-ember/50 underline-offset-4">01628272882</a></li>
+            <li>📧 <a href="mailto:Istiaqahammedshanto@gmail.com" class="underline decoration-ember/50 underline-offset-4">Istiaqahammedshanto@gmail.com</a></li>
+            <li>📍 Khilkhet, Dhaka</li>
+          </ul>
+          <div class="mt-5 rounded-xl overflow-hidden">
+            <iframe class="w-full h-56" src="https://maps.google.com/maps?q=Khilkhet%20Dhaka&t=&z=12&ie=UTF8&iwloc=&output=embed" loading="lazy"></iframe>
+          </div>
+        </div>
+
+        <form class="rounded-2xl border border-ember/30 p-6 bg-onyx/70 backdrop-blur sr card grid gap-3">
+          <div class="grid sm:grid-cols-2 gap-3">
+            <input class="field rounded-lg px-4 py-3" placeholder="Your Name" required />
+            <input class="field rounded-lg px-4 py-3" placeholder="Phone / WhatsApp" />
+          </div>
+          <input type="email" class="field rounded-lg px-4 py-3" placeholder="Email" />
+          <select class="field rounded-lg px-4 py-3">
+            <option>Inquiry Type</option>
+            <option>Business Partnership</option>
+            <option>Bulk Shipping</option>
+            <option>General</option>
+          </select>
+          <textarea rows="4" class="field rounded-lg px-4 py-3" placeholder="Message"></textarea>
+          <div class="flex flex-wrap gap-3">
+            <button class="rounded-lg bg-ember text-ink px-6 py-3 font-semibold btn-shimmer">Send Message</button>
+            <a href="https://wa.me/8801628272882" target="_blank" class="rounded-lg border border-ember/60 px-6 py-3">WhatsApp</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== FOOTER ====== -->
+  <footer class="border-t border-ember/25 bg-onyx">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-sm text-white/70 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <img src="companylogo.jpg" alt="Parcel Pathabo" class="h-8 w-8 rounded object-cover ring-1 ring-ember/40" />
+        <span>© <span id="y"></span> Parcel Pathabo. All rights reserved.</span>
+      </div>
+      <nav class="flex items-center gap-6">
+        <a href="#pricing" class="hover:text-emberLight">Pricing</a>
+        <a href="#faq" class="hover:text-emberLight">FAQ</a>
+        <a href="https://www.talentronaut.in/" class="hover:text-emberLight" target="_blank" rel="noreferrer">Designed by Talentronaut Technologies</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- ===== Floating Talentronaut Promo (with logo slot) ===== -->
+  <a href="https://www.talentronaut.in/" target="_blank" aria-label="Talentronaut Technologies"
+     class="group fixed right-5 bottom-5 z-50">
+    <div class="relative isolate">
+      <div class="absolute -inset-4 rounded-full bg-ember/30 blur-2xl opacity-90 group-hover:opacity-100 transition"></div>
+      <div class="relative h-[98px] w-[98px] rounded-2xl bg-onyx/80 border border-ember/60 shadow-neon grid place-items-center">
+       
+        <!-- LOGO inside -->
+        <div class="relative grid place-items-center">
+          <div class="absolute -inset-2 rounded-xl bg-ember/25 blur-md"></div>
+          <div class="relative rounded-xl bg-white/5 backdrop-blur p-2 ring-1 ring-white/10">
+            <!-- replace with your Talentronaut logo if available -->
+            <img src="logo.jpg" alt="Talentronaut logo" class="h-12 w-12 object-contain select-none pointer-events-none" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </div>
+    <span class="block text-[11px] mt-2 text-white/80 text-center">Designed by Talentronaut</span>
+  </a>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script>
+    // Year
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    // Mobile nav toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileNav = document.getElementById('mobileNav');
+    if(menuBtn){
+      menuBtn.addEventListener('click', ()=> mobileNav.classList.toggle('hidden'));
+    }
+
+    // Scroll progress + nav shadow
+    const bar = document.getElementById('scrollbar');
+    const header = document.getElementById('nav');
+    window.addEventListener('scroll', ()=>{
+      const h = document.documentElement, sc = h.scrollTop, max = h.scrollHeight - h.clientHeight;
+      bar.style.width = (sc / max) * 100 + '%';
+      header.classList.toggle('nav-scrolled', sc > 8);
+    }, {passive:true});
+
+    // Scroll reveal
+    const io = new IntersectionObserver((entries, obs)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){ e.target.classList.add('in'); obs.unobserve(e.target); }
+      });
+    }, {threshold:.18, rootMargin:'0px 0px -60px 0px'});
+    document.querySelectorAll('.sr').forEach(el=> io.observe(el));
+
+    // Particle wire (simple flowing lines)
+    const c = document.getElementById('wire');
+    if(c && c.getContext){
+      const ctx = c.getContext('2d');
+      const DPR = window.devicePixelRatio || 1;
+      let W, H, t = 0;
+      function resize(){
+        W = c.width = c.offsetWidth * DPR;
+        H = c.height = 420 * DPR;
+        ctx.setTransform(DPR,0,0,DPR,0,0);
+      }
+      function draw(){
+        ctx.clearRect(0,0,W,H);
+        const rows = 10;
+        for(let r=0;r<rows;r++){
+          const y = (H/DPR)*(r/(rows-1));
+          ctx.beginPath();
+          for(let x=0;x<W/DPR;x+=6){
+            const n = Math.sin((x*0.03)+(r*0.6)+t)*6;
+            ctx.lineTo(x, y + n);
+          }
+          ctx.strokeStyle = 'rgba(255,106,0,.12)';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+        t += 0.04;
+        requestAnimationFrame(draw);
+      }
+      resize(); draw();
+      window.addEventListener('resize', resize, {passive:true});
+    }
+
+    // Smooth anchor scroll (optional)
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', function(e){
+        const id = this.getAttribute('href');
+        if(id.length > 1){
+          e.preventDefault();
+          document.querySelector(id)?.scrollIntoView({behavior:'smooth', block:'start'});
+        }
+      });
+    });
+  </script>
+</body>
+</html>
